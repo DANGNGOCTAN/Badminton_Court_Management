@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test AI Database</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-box { background: #f5f5f5; padding: 15px; margin: 10px 0; border-radius: 5px; }
+        .result { background: #e8f5e8; padding: 10px; margin: 5px 0; border-radius: 3px; }
+        .error { background: #ffe8e8; padding: 10px; margin: 5px 0; border-radius: 3px; }
+        button { background: #007bff; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test AI Database Connection</h1>
+    
+    <div class="test-box">
+        <h3>Test 1: Database Info</h3>
+        <button onclick="testDatabase()">Test Database</button>
+        <div id="dbResult"></div>
+    </div>
+    
+    <div class="test-box">
+        <h3>Test 2: AI Chat Responses</h3>
+        <button onclick="testAI('hi')">Test: hi</button>
+        <button onclick="testAI('tối nay còn sân trống không?')">Test: tối nay</button>
+        <button onclick="testAI('15h đến 17h mai có sân không?')">Test: 15h-17h mai</button>
+        <button onclick="testAI('18/09 có sân trống không?')">Test: 18/09</button>
+        <div id="aiResult"></div>
+    </div>
+
+    <script>
+        async function testDatabase() {
+            const result = document.getElementById('dbResult');
+            result.innerHTML = 'Testing...';
+            
+            try {
+                const response = await fetch('api/debug_test.php');
+                const data = await response.json();
+                result.innerHTML = '<div class="result"><pre>' + JSON.stringify(data, null, 2) + '</pre></div>';
+            } catch (error) {
+                result.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+            }
+        }
+        
+        async function testAI(message) {
+            const result = document.getElementById('aiResult');
+            result.innerHTML = 'Testing: "' + message + '"...';
+            
+            try {
+                const response = await fetch('api/ai_chat_database.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: message})
+                });
+                
+                const data = await response.json();
+                
+                const html = `
+                    <div class="result">
+                        <strong>Question:</strong> "${message}"<br>
+                        <strong>Response:</strong> ${data.response || 'No response'}<br>
+                        <strong>Success:</strong> ${data.success}<br>
+                        ${data.error ? '<strong>Error:</strong> ' + data.error : ''}
+                    </div>
+                `;
+                
+                result.innerHTML = html;
+            } catch (error) {
+                result.innerHTML = '<div class="error">Error: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>

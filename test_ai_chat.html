@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test AI Chat API</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+        textarea {
+            flex-grow: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            height: 100px;
+            font-family: inherit;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        .conversation {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            background-color: #f9f9f9;
+        }
+        .message {
+            margin-bottom: 15px;
+            padding: 10px 15px;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .user {
+            background-color: #3498db;
+            color: white;
+            align-self: flex-end;
+            margin-left: auto;
+        }
+        .bot {
+            background-color: #e9e9e9;
+            color: #333;
+            align-self: flex-start;
+        }
+        .response-container {
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            background-color: #f0f0f0;
+        }
+        .json {
+            white-space: pre-wrap;
+            font-family: monospace;
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 10px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        .loading {
+            display: none;
+            margin: 20px 0;
+            text-align: center;
+            font-style: italic;
+            color: #7f8c8d;
+        }
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Test AI Chat API</h1>
+    
+    <div class="container">
+        <p>
+            API này sử dụng OpenAI để phân tích câu hỏi của người dùng, truy vấn database và trả về phản hồi phù hợp về tình trạng sân trống.
+        </p>
+        
+        <div class="input-group">
+            <textarea id="message" placeholder="Nhập câu hỏi (Ví dụ: 'Tối nay còn sân trống không?', 'Sân 1 ngày mai có trống không?')"></textarea>
+            <button onclick="sendMessage()">Gửi</button>
+        </div>
+        
+        <div id="loading" class="loading">Đang xử lý câu hỏi...</div>
+        
+        <h2>Lịch sử hội thoại</h2>
+        <div id="conversation" class="conversation">
+            <div class="message bot">Xin chào! Tôi có thể giúp bạn kiểm tra sân trống. Hãy thử hỏi "Tối nay còn sân trống không?" hoặc "Sân 1 ngày mai có trống không?"</div>
+        </div>
+        
+        <h2>Chi tiết phản hồi gần nhất</h2>
+        <div id="response-container" class="response-container">
+            <div class="json" id="json-response">// Phản hồi JSON sẽ hiển thị ở đây</div>
+        </div>
+    </div>
+    
+    <script>
+        async function sendMessage() {
+            const messageInput = document.getElementById('message');
+            const message = messageInput.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message to conversation
+            const conversation = document.getElementById('conversation');
+            const userMessageDiv = document.createElement('div');
+            userMessageDiv.className = 'message user';
+            userMessageDiv.textContent = message;
+            conversation.appendChild(userMessageDiv);
+            
+            // Clear input and scroll to bottom
+            messageInput.value = '';
+            conversation.scrollTop = conversation.scrollHeight;
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            
+            try {
+                const response = await fetch('api/ai_chat.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ message: message })
+                });
+                
+                const data = await response.json();
+                
+                // Display raw JSON
+                document.getElementById('json-response').textContent = JSON.stringify(data, null, 2);
+                
+                // Add bot message to conversation
+                const botMessageDiv = document.createElement('div');
+                botMessageDiv.className = 'message bot';
+                botMessageDiv.textContent = data.message || data.response || 'Không nhận được phản hồi.';
+                conversation.appendChild(botMessageDiv);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                
+                // Add error message to conversation
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'message bot error';
+                errorDiv.textContent = 'Lỗi: ' + error.message;
+                conversation.appendChild(errorDiv);
+                
+                document.getElementById('json-response').textContent = JSON.stringify({
+                    error: error.message
+                }, null, 2);
+            }
+            
+            // Hide loading and scroll to bottom
+            document.getElementById('loading').style.display = 'none';
+            conversation.scrollTop = conversation.scrollHeight;
+        }
+        
+        // Add enter key handler
+        document.getElementById('message').addEventListener('keypress', function(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test AI Chat Fixed</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .chat-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .loading {
+            color: #666;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="chat-container">
+        <h1>🤖 Test AI Chat - Fixed Version</h1>
+        
+        <div class="test-section">
+            <h3>Kiểm tra các câu hỏi mẫu:</h3>
+            <button class="test-button" onclick="testQuestion('Tối nay còn sân trống không?')">
+                Tối nay còn sân trống không?
+            </button>
+            <button class="test-button" onclick="testQuestion('Ngày mai sáng có sân không?')">
+                Ngày mai sáng có sân không?
+            </button>
+            <button class="test-button" onclick="testQuestion('Kiểm tra sân từ 19:00 đến 21:00 ngày 25/01/2025')">
+                Kiểm tra sân 19:00-21:00 ngày 25/01
+            </button>
+            <button class="test-button" onclick="testQuestion('Sân 1 chiều nay còn trống không?')">
+                Sân 1 chiều nay còn trống không?
+            </button>
+        </div>
+
+        <div class="test-section">
+            <h3>Test tùy chỉnh:</h3>
+            <input type="text" id="customQuestion" placeholder="Nhập câu hỏi của bạn..." style="width: 70%; padding: 8px;">
+            <button class="test-button" onclick="testCustomQuestion()">Gửi</button>
+        </div>
+
+        <div id="results"></div>
+    </div>
+
+    <script>
+        async function testQuestion(question) {
+            const resultsDiv = document.getElementById('results');
+            
+            // Tạo div cho result mới
+            const resultDiv = document.createElement('div');
+            resultDiv.className = 'result loading';
+            resultDiv.innerHTML = `
+                <strong>Q:</strong> ${question}<br>
+                <strong>A:</strong> Đang xử lý...
+            `;
+            resultsDiv.insertBefore(resultDiv, resultsDiv.firstChild);
+
+            try {
+                const response = await fetch('api/ai_chat.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        message: question
+                    })
+                });
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    resultDiv.className = 'result success';
+                    resultDiv.innerHTML = `
+                        <strong>Q:</strong> ${question}<br>
+                        <strong>A:</strong> ${data.message || data.response}
+                    `;
+                } else {
+                    resultDiv.className = 'result error';
+                    resultDiv.innerHTML = `
+                        <strong>Q:</strong> ${question}<br>
+                        <strong>Error:</strong> ${data.error || 'Lỗi không xác định'}
+                    `;
+                }
+            } catch (error) {
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `
+                    <strong>Q:</strong> ${question}<br>
+                    <strong>Network Error:</strong> ${error.message}
+                `;
+            }
+        }
+
+        function testCustomQuestion() {
+            const input = document.getElementById('customQuestion');
+            const question = input.value.trim();
+            
+            if (question) {
+                testQuestion(question);
+                input.value = '';
+            } else {
+                alert('Vui lòng nhập câu hỏi!');
+            }
+        }
+
+        // Allow Enter key in custom input
+        document.getElementById('customQuestion').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                testCustomQuestion();
+            }
+        });
+
+        // Auto test on page load
+        window.onload = function() {
+            setTimeout(() => {
+                testQuestion('Tối nay còn sân trống không?');
+            }, 1000);
+        };
+    </script>
+</body>
+</html>

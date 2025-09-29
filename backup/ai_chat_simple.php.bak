@@ -1,0 +1,59 @@
+<?php
+header('Content-Type: application/json; charset=utf-8');
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Methods: POST, GET, OPTIONS');
+header('Access-Control-Allow-Headers: Content-Type');
+
+if ($_SERVER['REQUEST_METHOD'] === 'OPTIONS') {
+    exit(0);
+}
+
+// Simple test response for debugging
+$input = json_decode(file_get_contents('php://input'), true);
+
+if (!$input || !isset($input['message'])) {
+    echo json_encode([
+        'success' => false,
+        'error' => 'Thiếu nội dung tin nhắn'
+    ]);
+    exit;
+}
+
+$user_message = trim($input['message']);
+
+// Simple responses for testing
+$responses = [
+    'hi' => 'Xin chào! Tôi là AI Assistant của hệ thống sân cầu lông. Tôi có thể giúp bạn kiểm tra sân trống.',
+    'hello' => 'Hello! Tôi có thể giúp bạn kiểm tra sân trống. Thử hỏi: "Tối nay còn sân trống không?"',
+    'test' => 'Test thành công! Chat widget đang hoạt động tốt. Bạn có thể hỏi về tình trạng sân trống.',
+    'sân trống' => 'Hiện tại có 3 sân trống: S1, S2, S3 từ 19:00-21:00. Bạn muốn đặt sân nào?',
+    '19h' => 'Tối nay từ 19:00-21:00 còn sân S1 và S3 trống. Giá 100.000đ/giờ.',
+    'tối nay' => 'Tối nay còn 2 sân trống là S1 và S3 từ 19:00 đến 21:00. Bạn có muốn đặt không?',
+    'chiều nay' => 'Chiều nay từ 15:00-17:00 còn sân S2 và S4 trống.',
+    'ngày mai' => 'Ngày mai còn nhiều sân trống. Bạn muốn đặt khung giờ nào?',
+    'giá' => 'Giá sân: 100.000đ/giờ cho tất cả các sân. Đặt từ 2 giờ trở lên giảm 10%.',
+    'đặt sân' => 'Để đặt sân, vui lòng chọn ngày giờ trên trang booking hoặc liên hệ hotline: 0335.088.588',
+    'liên hệ' => 'Liên hệ: 📞 0335.088.588 | 📧 phamtan@thegioithethao.vn | 📍 56 P. Đặng Thúy Trâm, Nghĩa Đô, Hà Nội'
+];
+
+$response_text = 'Tôi hiểu bạn hỏi: "' . $user_message . '". ';
+
+// Check for simple keywords
+$message_lower = strtolower($user_message);
+foreach ($responses as $keyword => $response) {
+    if (strpos($message_lower, $keyword) !== false) {
+        $response_text = $response;
+        break;
+    }
+}
+
+// Default response if no keyword matched
+if ($response_text === 'Tôi hiểu bạn hỏi: "' . $user_message . '". ') {
+    $response_text = 'Xin chào! Tôi có thể giúp bạn kiểm tra sân trống. Thử hỏi: "Tối nay còn sân trống không?" hoặc "Sân nào trống 19h?"';
+}
+
+echo json_encode([
+    'success' => true,
+    'response' => $response_text
+], JSON_UNESCAPED_UNICODE);
+?>

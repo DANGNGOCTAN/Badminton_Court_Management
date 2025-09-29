@@ -1,0 +1,58 @@
+<?php
+header('Content-Type: application/json; charset=utf-8');
+
+require_once '../config/database.php';
+
+try {
+    // Test query database
+    $result = [
+        'database_connected' => true,
+        'timestamp' => date('Y-m-d H:i:s')
+    ];
+    
+    // Lấy số lượng sân
+    $courts_sql = "SELECT COUNT(*) as total, COUNT(CASE WHEN status='available' THEN 1 END) as available FROM court";
+    $courts_stmt = $pdo->prepare($courts_sql);
+    $courts_stmt->execute();
+    $courts_data = $courts_stmt->fetch(PDO::FETCH_ASSOC);
+    
+    $result['courts'] = $courts_data;
+    
+    // Lấy số booking hôm nay
+    $bookings_sql = "SELECT COUNT(*) as total FROM booking WHERE booking_date = CURDATE()";
+    $bookings_stmt = $pdo->prepare($bookings_sql);
+    $bookings_stmt->execute();
+    $bookings_data = $bookings_stmt->fetch(PDO::FETCH_ASSOC);
+    
+    $result['bookings_today'] = $bookings_data['total'];
+    
+    // Test query cho ngày 18/09/2025 khung 15:00-17:00
+    $test_sql = "
+        SELECT COUNT(DISTINCT court_id) as booked_courts
+        FROM booking 
+        WHERE booking_date = '2025-09-18'
+        AND status IN ('confirmed', 'pending')
+        AND (
+            (start_time < '17:00:00' AND end_time > '15:00:00') OR
+            (start_time < '15:00:00' AND end_time > '15:00:00') OR
+            (start_time >= '15:00:00' AND end_time <= '17:00:00')
+        )
+    ";
+    $test_stmt = $pdo->prepare($test_sql);
+    $test_stmt->execute();
+    $test_data = $test_stmt->fetch(PDO::FETCH_ASSOC);
+    
+    $result['test_18_09_15_17'] = [
+        'booked_courts' => $test_data['booked_courts'],
+        'available_courts' => $courts_data['available'] - $test_data['booked_courts']
+    ];
+    
+    echo json_encode($result, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE);
+    
+} catch (Exception $e) {
+    echo json_encode([
+        'database_connected' => false,
+        'error' => $e->getMessage()
+    ], JSON_PRETTY_PRINT);
+}
+?>

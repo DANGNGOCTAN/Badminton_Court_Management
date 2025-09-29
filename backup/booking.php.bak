@@ -1,0 +1,202 @@
+<?php
+session_start();
+require_once 'config/database.php';
+
+$page_title = 'Đặt sân - HP Badminton';
+
+// Kiểm tra đăng nhập
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit();
+}
+
+$error = '';
+$success = '';
+
+// Lấy danh sách sân có sẵn
+$stmt = $pdo->query("SELECT * FROM court WHERE status = 'available' ORDER BY court_id");
+$courts = $stmt->fetchAll();
+
+// Lấy danh sách dụng cụ thuê
+$stmt = $pdo->query("SELECT * FROM rental_item WHERE status = 'available' ORDER BY rental_id");
+$rental_items = $stmt->fetchAll();
+
+if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+    $court_id = $_POST['court_id'];
+    $booking_date = $_POST['booking_date'];
+    $start_time = $_POST['start_time'];
+    $end_time = $_POST['end_time'];
+    $rental_items_selected = isset($_POST['rental_items']) ? $_POST['rental_items'] : [];
+    
+    // Validation
+    if (empty($court_id) || empty($booking_date) || empty($start_time) || empty($end_time)) {
+        $error = 'Vui lòng nhập đầy đủ thông tin!';
+    } elseif ($start_time >= $end_time) {
+        $error = 'Thời gian kết thúc phải sau thời gian bắt đầu!';
+    } else {
+        // Kiểm tra sân có bị trùng lịch không
+        $stmt = $pdo->prepare("SELECT COUNT(*) FROM booking WHERE court_id = ? AND booking_date = ? AND status != 'cancelled' AND ((start_time <= ? AND end_time > ?) OR (start_time < ? AND end_time >= ?) OR (start_time >= ? AND end_time <= ?))");
+        $stmt->execute([$court_id, $booking_date, $start_time, $start_time, $end_time, $end_time, $start_time, $end_time]);
+        
+        if ($stmt->fetchColumn() > 0) {
+            $error = 'Sân đã được đặt trong khoảng thời gian này!';
+        } else {
+            // Tính tổng tiền theo court_time_price
+            $start = new DateTime($start_time);
+            $end = new DateTime($end_time);
+            $court_total = 0;
+            $cursor = clone $start;
+            while ($cursor < $end) {
+                $hourStr = $cursor->format('H:i:00');
+                $stmt = $pdo->prepare("SELECT price_per_hour FROM court_time_price WHERE court_id = ? AND start_time <= ? AND end_time > ? LIMIT 1");
+                $stmt->execute([$court_id, $hourStr, $hourStr]);
+                $row = $stmt->fetch();
+                if ($row && isset($row['price_per_hour'])) {
+                    $court_total += (float)$row['price_per_hour'];
+                }
+                $cursor->modify('+1 hour');
+            }
+            
+            // Tính tiền thuê dụng cụ
+            $rental_total = 0;
+            foreach ($rental_items_selected as $item_id => $quantity) {
+                if ($quantity > 0) {
+                    $stmt = $pdo->prepare("SELECT rental_price FROM rental_item WHERE rental_id = ?");
+                    $stmt->execute([$item_id]);
+                    $rental_price = $stmt->fetch()['rental_price'];
+                    $rental_total += $rental_price * $quantity;
+                }
+            }
+            
+            $total_price = $court_total + $rental_total;
+            
+            // Tạo booking
+            $stmt = $pdo->prepare("INSERT INTO booking (account_id, court_id, booking_date, start_time, end_time, total_price, status) VALUES (?, ?, ?, ?, ?, ?, 'pending')");
+            
+            if ($stmt->execute([$_SESSION['user_id'], $court_id, $booking_date, $start_time, $end_time, $total_price])) {
+                $booking_id = $pdo->lastInsertId();
+                
+                // Thêm rental items nếu có
+                foreach ($rental_items_selected as $item_id => $quantity) {
+                    if ($quantity > 0) {
+                        $stmt = $pdo->prepare("SELECT rental_price FROM rental_item WHERE rental_id = ?");
+                        $stmt->execute([$item_id]);
+                        $rental_price = $stmt->fetch()['rental_price'];
+                        $subtotal = $rental_price * $quantity;
+                        
+                        $stmt = $pdo->prepare("INSERT INTO rental_booking (booking_id, rental_id, quantity, subtotal) VALUES (?, ?, ?, ?)");
+                        $stmt->execute([$booking_id, $item_id, $quantity, $subtotal]);
+                    }
+                }
+                
+                $success = 'Đặt sân thành công! Mã đặt sân: #' . $booking_id;
+            } else {
+                $error = 'Có lỗi xảy ra, vui lòng thử lại!';
+            }
+        }
+    }
+}
+
+include 'includes/header.php';
+?>
+
+<div class="row">
+    <div class="col-12">
+        <h2 class="mb-4">Đặt Sân Cầu Lông</h2>
+    </div>
+</div>
+
+<?php if ($error): ?>
+    <div class="alert alert-danger"><?php echo $error; ?></div>
+<?php endif; ?>
+
+<?php if ($success): ?>
+    <div class="alert alert-success"><?php echo $success; ?></div>
+<?php endif; ?>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card booking-form">
+            <div class="card-body">
+                <h5 class="card-title mb-4">Thông tin đặt sân</h5>
+                
+                <form method="POST" id="bookingForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="court_id" class="form-label">Chọn sân *</label>
+                            <select class="form-control" id="court_id" name="court_id" required>
+                                <option value="">Chọn sân</option>
+                                <?php foreach($courts as $court): ?>
+                                    <option value="<?php echo $court['court_id']; ?>">
+                                        <?php echo htmlspecialchars($court['court_name']); ?>
+                                    </option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="booking_date" class="form-label">Ngày đặt *</label>
+                            <input type="date" class="form-control" id="booking_date" name="booking_date" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="start_time" class="form-label">Thời gian bắt đầu *</label>
+                            <select class="form-control" id="start_time" name="start_time" required>
+                                <option value="">-- Chọn giờ bắt đầu --</option>
+                                <?php for($h = 5; $h <= 22; $h++): ?>
+                                    <option value="<?php echo sprintf('%02d:00', $h); ?>"><?php echo sprintf('%02d:00', $h); ?></option>
+                                <?php endfor; ?>
+                            </select>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label for="end_time" class="form-label">Thời gian kết thúc *</label>
+                            <select class="form-control" id="end_time" name="end_time" required>
+                                <option value="">-- Chọn giờ kết thúc --</option>
+                                <?php for($h = 5; $h <= 22; $h++): ?>
+                                    <option value="<?php echo sprintf('%02d:00', $h); ?>"><?php echo sprintf('%02d:00', $h); ?></option>
+                                <?php endfor; ?>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <h6>Thuê dụng cụ (tùy chọn)</h6>
+                        <?php foreach($rental_items as $item): ?>
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" name="rental_items[<?php echo $item['rental_id']; ?>]" value="1" id="rental_<?php echo $item['rental_id']; ?>">
+                                <label class="form-check-label" for="rental_<?php echo $item['rental_id']; ?>">
+                                    <?php echo htmlspecialchars($item['item_name']); ?> - <?php echo number_format($item['rental_price']); ?> VNĐ
+                                </label>
+                            </div>
+                        <?php endforeach; ?>
+                    </div>
+                    
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">Đặt sân</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">Tổng tiền</h5>
+                <div class="text-center">
+                    <div class="stats-number" id="total_price">0 VNĐ</div>
+                </div>
+                <hr>
+                <small class="text-muted">
+                    <i class="fas fa-info-circle"></i> 
+                    Giá sẽ được tính dựa trên thời gian và dụng cụ thuê
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<?php include 'includes/footer.php'; ?>

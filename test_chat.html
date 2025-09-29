@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Chat Widget</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 50px;
+            background: #f0f0f0;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        .info {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test Chat Widget</h1>
+    
+    <div class="info">
+        <h3>Hướng dẫn test:</h3>
+        <ol>
+            <li>Mở F12 Console để xem log</li>
+            <li>Tìm nút chat ở góc phải dưới (🤖)</li>
+            <li>Click vào nút để mở chat</li>
+            <li>Thử gửi tin nhắn test</li>
+        </ol>
+    </div>
+    
+    <div class="info">
+        <h3>API Test:</h3>
+        <button onclick="testAPI()">Test API Chat</button>
+        <div id="apiResult" style="margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px;"></div>
+    </div>
+
+    <script>
+        // Test API function
+        async function testAPI() {
+            const result = document.getElementById('apiResult');
+            result.innerHTML = 'Testing API...';
+            
+            try {
+                const response = await fetch('api/ai_chat.php', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({message: 'test'})
+                });
+                
+                const data = await response.json();
+                result.innerHTML = `<strong>Response:</strong><br><pre>${JSON.stringify(data, null, 2)}</pre>`;
+            } catch (error) {
+                result.innerHTML = `<strong>Error:</strong> ${error.message}`;
+            }
+        }
+        
+        console.log('Test page loaded');
+    </script>
+    
+    <!-- Load Chat Widget -->
+    <script src="assets/js/chat-debug.js"></script>
+</body>
+</html>
