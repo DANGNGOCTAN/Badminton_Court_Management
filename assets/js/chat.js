@@ -9,6 +9,7 @@ class AIChat {
         this.createChatWidget();
         this.bindEvents();
         this.showWelcomeMessage();
+        this.initBackToTopButton();
     }
 
     createChatWidget() {
@@ -40,6 +41,25 @@ class AIChat {
                     </button>
                 </div>
             </div>
+            
+            <!-- Social Media Icons -->
+            <div class="social-icons-container">
+                <div class="social-icon messenger-icon">
+                    <a href="https://m.me/HPBadmintonCourt" target="_blank" title="Chat Messenger">
+                        <div class="icon-circle messenger-bg">
+                            <i class="fab fa-facebook-messenger"></i>
+                        </div>
+                    </a>
+                </div>
+                <div class="social-icon zalo-icon">
+                    <a href="https://zalo.me/0376760356" target="_blank" title="Chat Zalo">
+                        <div class="icon-circle zalo-bg">
+                            <span class="zalo-z">Z</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+            
             <button class="chat-toggle-btn" id="chatToggleBtn">
                 <svg viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
@@ -99,14 +119,20 @@ class AIChat {
                 👋 Xin chào! Tôi có thể giúp bạn kiểm tra sân trống.
             </div>
             <div class="quick-questions">
-                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Sân nào còn trống hôm nay?')">
-                    🏸 Sân nào còn trống hôm nay?
+                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Hôm nay có sân trống không?')">
+                    🏸 Hôm nay có sân trống không?
                 </div>
-                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Khung giờ 15:00 đến 17:00 ngày 20/09 còn trống không?')">
-                    ⏰ Kiểm tra khung giờ chiều 20/09
+                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Sân 1 tối nay 19h-21h có trống không?')">
+                    ⏰ Sân 1 tối nay 19h-21h có trống không?
                 </div>
                 <div class="quick-question" onclick="aiChat.sendQuickQuestion('Tối nay còn sân trống không?')">
                     🌙 Tối nay còn sân trống không?
+                </div>
+                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Ngày mai có sân trống không?')">
+                    📅 Ngày mai có sân trống không?
+                </div>
+                <div class="quick-question" onclick="aiChat.sendQuickQuestion('Chiều nay còn sân không?')">
+                    ☀️ Chiều nay còn sân không?
                 </div>
             </div>
         `;
@@ -264,6 +290,47 @@ class AIChat {
             console.error("Database API error:", error);
             throw error;
         }
+    }
+
+    initBackToTopButton() {
+        console.log('Initializing back to top button...');
+        
+        // Create back to top button element
+        const backToTopBtn = document.createElement('button');
+        backToTopBtn.className = 'back-to-top';
+        backToTopBtn.id = 'backToTopBtn';
+        backToTopBtn.title = 'Lên đầu trang';
+        backToTopBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+        
+        // Add button to body (outside of chat widget)
+        document.body.appendChild(backToTopBtn);
+        
+        console.log('Back to top button created and added to body');
+        
+        // Show/hide button based on scroll position
+        window.addEventListener('scroll', function() {
+            if (window.pageYOffset > 300) { // Show after scrolling 300px
+                backToTopBtn.classList.add('show');
+                console.log('Showing back to top button');
+            } else {
+                backToTopBtn.classList.remove('show');
+                console.log('Hiding back to top button');
+            }
+        });
+        
+        // Smooth scroll to top function
+        function scrollToTop() {
+            console.log('Scroll to top clicked!');
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        // Add click event
+        backToTopBtn.addEventListener('click', scrollToTop);
+        
+        console.log('Back to top button initialized successfully');
     }
 }
 

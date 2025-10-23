@@ -3,8 +3,145 @@
     position: fixed;
     bottom: 20px;
     right: 20px;
-    z-index: 1000;
+    z-index: 998;
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+}
+
+/* Back to Top Button */
+.back-to-top {
+    position: fixed !important;
+    bottom: 248px !important;
+    right: 20px !important;
+    width: 60px !important;
+    height: 60px !important;
+    background: linear-gradient(45deg, #667eea, #764ba2) !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 20px !important;
+    cursor: pointer !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3) !important;
+    z-index: 10000 !important;
+    transition: all 0.3s ease !important;
+    transform: translateY(20px) !important;
+}
+
+.back-to-top:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4) !important;
+}
+
+.back-to-top.show {
+    opacity: 1 !important;
+    visibility: visible !important;
+    transform: translateY(0) !important;
+}
+
+/* Social Media Icons */
+.social-icons-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+    animation: slideInFromRight 0.8s ease-out;
+}
+
+@keyframes slideInFromRight {
+    from {
+        transform: translateX(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.social-icon {
+    position: relative;
+}
+
+.social-icon a {
+    text-decoration: none;
+    display: block;
+    position: relative;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.icon-circle:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Messenger Styles */
+.messenger-bg {
+    background: linear-gradient(135deg, #0084ff 0%, #44beff 50%, #0084ff 100%);
+}
+
+.messenger-bg i {
+    color: white;
+    font-size: 28px;
+}
+
+/* Zalo Styles */
+.zalo-bg {
+    background: linear-gradient(135deg, #0068ff 0%, #0084ff 100%);
+}
+
+.zalo-z {
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Notification Dot */
+.notification-dot {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #ff3333;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: bold;
+    border: 3px solid white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
 }
 
 .chat-toggle-btn {
@@ -292,6 +429,38 @@
     .ai-chat-widget {
         right: 50%;
         transform: translateX(50%);
+    }
+    
+    .social-icons-container {
+        gap: 10px;
+        margin-bottom: 12px;
+    }
+    
+    .icon-circle {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .messenger-bg i {
+        font-size: 24px;
+    }
+    
+    .zalo-z {
+        font-size: 28px;
+    }
+    
+    .notification-dot {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
+        top: -4px;
+        right: -4px;
+        border: 2px solid white;
+    }
+    
+    .chat-toggle-btn {
+        width: 55px;
+        height: 55px;
     }
 }
 

@@ -237,3 +237,71 @@
 [2025-09-27 07:08:19] SUCCESS: VNPAY_RETURN - Đã cập nhật thông tin thanh toán - booking vẫn chờ admin xác nhận
 [2025-09-27 07:08:19] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: 1vgiu5scbmipbb193a2k14oios, User ID: 11, Expires: 2025-09-28 07:08:19
 [2025-09-27 07:08:19] SUCCESS: VNPAY_RETURN - Xử lý thanh toán hoàn tất, chuyển hướng về trang chủ
+[2025-10-17 07:37:45] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7, Expires: 2025-10-18 07:37:45
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Khởi tạo thanh toán VNPay
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Thông tin đặt sân: {"booking_id":204,"court_name":"S\u00e2n 1","booking_date":"2025-10-18","start_time":"05:00","end_time":"06:00","total_price":60000}
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Session trước khi lưu - ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7
+[2025-10-17 07:37:45] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7, Expires: 2025-10-18 07:37:45
+[2025-10-17 07:37:45] SUCCESS: VNPAY_CREATE - Đã lưu session vào database với ID: l3n2mvs821goangltv9k3sdgkp
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Mã giao dịch (vnp_TxnRef): 204_1760679465
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Thời gian tạo giao dịch: 20251017123745, hết hạn: 20251017125245
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - URL trả về với session token: http://127.0.0.1/HP_badminton/vnpay_return.php?session_token=l3n2mvs821goangltv9k3sdgkp
+[2025-10-17 07:37:45] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7, Expires: 2025-10-18 07:37:45
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - Session cuối cùng trước khi redirect - ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7
+[2025-10-17 07:37:45] INFO: VNPAY_CREATE - URL thanh toán: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=6000000&vnp_Command=pay&vnp_CreateDate=20251017123745&vnp_CurrCode=VND&vnp_ExpireDate=20251017125245&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Dat+san+cau+long+204&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2F127.0.0.1%2FHP_badminton%2Fvnpay_return.php%3Fsession_token%3Dl3n2mvs821goangltv9k3sdgkp&vnp_TmnCode=YCQ86PQG&vnp_TxnRef=204_1760679465&vnp_Version=2.1.0&vnp_SecureHash=0BBA79C5B0BCA731B9CA08D097D31C576FE7EDE968EA8CBEE3F0B1035AB0C748E1D19ECB6A7466B0359ECDAEAC6EA1C0FA8C86508E3E3C2AEEE3618EA68B5926
+[2025-10-17 07:37:45] SUCCESS: VNPAY_CREATE - Chuyển hướng người dùng đến cổng thanh toán VNPay
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Bắt đầu xử lý callback từ VNPay
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - GET Params: {"session_token":"l3n2mvs821goangltv9k3sdgkp","vnp_Amount":"6000000","vnp_BankCode":"NCB","vnp_BankTranNo":"VNP15207498","vnp_CardType":"ATM","vnp_OrderInfo":"Dat san cau long 204","vnp_PayDate":"20251017124011","vnp_ResponseCode":"00","vnp_TmnCode":"YCQ86PQG","vnp_TransactionNo":"15207498","vnp_TransactionStatus":"00","vnp_TxnRef":"204_1760679465","vnp_SecureHash":"bc424fe241e6470a9b2d08f21aa1f697c96f74733dac6515b7d21fbd364445824078467a95bc3937c57be8bfe4e98cda9b7c9bb90b7d01e1a1b5aacf68c2fc0c"}
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Session ID ban đầu: qm9tr529u9r8ve337issdsnvkb
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Session data ban đầu: []
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Thử khôi phục session từ token trong URL: l3n2mvs821goangltv9k3sdgkp
+[2025-10-17 07:38:41] INFO: SESSION_BRIDGE - Đang khôi phục session cho ID: l3n2mvs821goangltv9k3sdgkp
+[2025-10-17 07:38:41] SUCCESS: SESSION_BRIDGE - Đã khôi phục session thành công cho ID: l3n2mvs821goangltv9k3sdgkp, User ID: 7
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Session đã được khôi phục thành công từ token URL
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Session sau khi thử khôi phục - ID: qm9tr529u9r8ve337issdsnvkb, Restored: true
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Session data sau khi khôi phục: {"user_id":7,"username":"a","email":"admin@badminton.com","role":"admin","phone":"0376760356","user_image":"user_7_1759064958.png","pending_payment":{"booking_id":204,"court_name":"S\u00e2n 1","booking_date":"2025-10-18","start_time":"05:00","end_time":"06:00","total_price":60000},"vnpay_pending":{"booking_id":204,"txn_ref":"204_1760679465","amount":60000,"court_name":"S\u00e2n 1","booking_date":"2025-10-18","start_time":"05:00","end_time":"06:00"},"session_token":"l3n2mvs821goangltv9k3sdgkp"}
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Đã lấy được booking_id từ vnp_OrderInfo: 204
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Bắt đầu xác thực giao dịch VNPay
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Xác thực chữ ký thành công
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Kiểm tra thông tin booking trong session
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Tìm thấy thông tin booking trong session
+[2025-10-17 07:38:41] INFO: VNPAY_RETURN - Lưu session đã khôi phục vào database
+[2025-10-17 07:38:41] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: qm9tr529u9r8ve337issdsnvkb, User ID: 7, Expires: 2025-10-18 07:38:41
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Thanh toán VNPay thành công - cập nhật thông tin thanh toán cho booking_id: 204
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Đã cập nhật thông tin thanh toán - booking vẫn chờ admin xác nhận
+[2025-10-17 07:38:41] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: qm9tr529u9r8ve337issdsnvkb, User ID: 7, Expires: 2025-10-18 07:38:41
+[2025-10-17 07:38:41] SUCCESS: VNPAY_RETURN - Xử lý thanh toán hoàn tất, chuyển hướng về trang chủ
+[2025-10-18 05:23:40] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17, Expires: 2025-10-19 05:23:40
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Khởi tạo thanh toán VNPay
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Thông tin đặt sân: {"booking_id":209,"court_name":"S\u00e2n 1","booking_date":"2025-10-19","start_time":"07:00","end_time":"08:00","total_price":60000}
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Session trước khi lưu - ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17
+[2025-10-18 05:23:40] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17, Expires: 2025-10-19 05:23:40
+[2025-10-18 05:23:40] SUCCESS: VNPAY_CREATE - Đã lưu session vào database với ID: mh8oi262u1o99ov1hk6kt6g1ec
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Mã giao dịch (vnp_TxnRef): 209_1760757820
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Thời gian tạo giao dịch: 20251018102340, hết hạn: 20251018103840
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - URL trả về với session token: http://127.0.0.1/HP_badminton/vnpay_return.php?session_token=mh8oi262u1o99ov1hk6kt6g1ec
+[2025-10-18 05:23:40] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17, Expires: 2025-10-19 05:23:40
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - Session cuối cùng trước khi redirect - ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17
+[2025-10-18 05:23:40] INFO: VNPAY_CREATE - URL thanh toán: https://sandbox.vnpayment.vn/paymentv2/vpcpay.html?vnp_Amount=6000000&vnp_Command=pay&vnp_CreateDate=20251018102340&vnp_CurrCode=VND&vnp_ExpireDate=20251018103840&vnp_IpAddr=127.0.0.1&vnp_Locale=vn&vnp_OrderInfo=Dat+san+cau+long+209&vnp_OrderType=other&vnp_ReturnUrl=http%3A%2F%2F127.0.0.1%2FHP_badminton%2Fvnpay_return.php%3Fsession_token%3Dmh8oi262u1o99ov1hk6kt6g1ec&vnp_TmnCode=YCQ86PQG&vnp_TxnRef=209_1760757820&vnp_Version=2.1.0&vnp_SecureHash=838A9A9DE08D642414D302D23563969029253B00AB46346485F8258A6EAE779B7DB452AF334999A3F9077DD4EC3DF1E94DE2DAF1A38E8A680E0B8FEBCD1CB780
+[2025-10-18 05:23:40] SUCCESS: VNPAY_CREATE - Chuyển hướng người dùng đến cổng thanh toán VNPay
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Bắt đầu xử lý callback từ VNPay
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - GET Params: {"session_token":"mh8oi262u1o99ov1hk6kt6g1ec","vnp_Amount":"6000000","vnp_BankCode":"NCB","vnp_BankTranNo":"VNP15208715","vnp_CardType":"ATM","vnp_OrderInfo":"Dat san cau long 209","vnp_PayDate":"20251018102609","vnp_ResponseCode":"00","vnp_TmnCode":"YCQ86PQG","vnp_TransactionNo":"15208715","vnp_TransactionStatus":"00","vnp_TxnRef":"209_1760757820","vnp_SecureHash":"3e92c0ce8f60c84e67b52dd4b14109719e55a55c97fcee3003eb0b3ee81027a1857725c179244ff84b1cb123892dbe89fadfd88340e80394a8b0c5be1251cb7a"}
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Session ID ban đầu: 8irg170chktks5ari5guo5vbd9
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Session data ban đầu: []
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Thử khôi phục session từ token trong URL: mh8oi262u1o99ov1hk6kt6g1ec
+[2025-10-18 05:24:38] INFO: SESSION_BRIDGE - Đang khôi phục session cho ID: mh8oi262u1o99ov1hk6kt6g1ec
+[2025-10-18 05:24:38] SUCCESS: SESSION_BRIDGE - Đã khôi phục session thành công cho ID: mh8oi262u1o99ov1hk6kt6g1ec, User ID: 17
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Session đã được khôi phục thành công từ token URL
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Session sau khi thử khôi phục - ID: 8irg170chktks5ari5guo5vbd9, Restored: true
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Session data sau khi khôi phục: {"user_id":17,"username":"test4","role":"customer","email":"test4@gmail.com","user_image":"user_17_1760757350.jpg","phone":"0972764716","pending_payment":{"booking_id":209,"court_name":"S\u00e2n 1","booking_date":"2025-10-19","start_time":"07:00","end_time":"08:00","total_price":60000},"vnpay_pending":{"booking_id":209,"txn_ref":"209_1760757820","amount":60000,"court_name":"S\u00e2n 1","booking_date":"2025-10-19","start_time":"07:00","end_time":"08:00"},"session_token":"mh8oi262u1o99ov1hk6kt6g1ec"}
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Đã lấy được booking_id từ vnp_OrderInfo: 209
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Bắt đầu xác thực giao dịch VNPay
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Xác thực chữ ký thành công
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Kiểm tra thông tin booking trong session
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Tìm thấy thông tin booking trong session
+[2025-10-18 05:24:38] INFO: VNPAY_RETURN - Lưu session đã khôi phục vào database
+[2025-10-18 05:24:38] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: 8irg170chktks5ari5guo5vbd9, User ID: 17, Expires: 2025-10-19 05:24:38
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Thanh toán VNPay thành công - cập nhật thông tin thanh toán cho booking_id: 209
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Đã cập nhật thông tin thanh toán - booking vẫn chờ admin xác nhận
+[2025-10-18 05:24:38] SUCCESS: SESSION_BRIDGE - Đã lưu session ID: 8irg170chktks5ari5guo5vbd9, User ID: 17, Expires: 2025-10-19 05:24:38
+[2025-10-18 05:24:38] SUCCESS: VNPAY_RETURN - Xử lý thanh toán hoàn tất, chuyển hướng về trang chủ

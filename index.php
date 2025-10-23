@@ -161,6 +161,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST' && isset($_POST['contact_form'])) {
   <title>HP Badminton - Đặt sân cầu lông</title>
   <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/chat.css">
 </head>
 <body>
   <?php include 'includes/header.php'; ?>
@@ -3259,63 +3260,14 @@ function showAfternoonFrame() {
    });
    <?php endif; ?>
 
-   // Back to Top Button Functionality
-   document.addEventListener('DOMContentLoaded', function() {
-     console.log('DOM loaded, initializing back to top button...');
-     const backToTopBtn = document.getElementById('backToTopBtn');
-     console.log('Back to top button element:', backToTopBtn);
-     
-     if (backToTopBtn) {
-       console.log('Back to top button found successfully!');
-       
-       // Show button immediately for testing
-       backToTopBtn.style.display = 'flex';
-       backToTopBtn.style.opacity = '1';
-       backToTopBtn.style.visibility = 'visible';
-       backToTopBtn.style.transform = 'translateY(0)';
-       
-       // Show/hide button based on scroll position
-       window.addEventListener('scroll', function() {
-         console.log('Scroll detected, pageYOffset:', window.pageYOffset);
-         if (window.pageYOffset > 300) { // Show after scrolling 300px
-           backToTopBtn.classList.add('show');
-           console.log('Adding show class');
-         } else {
-           backToTopBtn.classList.remove('show');
-           console.log('Removing show class');
-         }
-       });
-       
-       // Smooth scroll to top function
-       function scrollToTop() {
-         console.log('Scroll to top clicked!');
-         window.scrollTo({
-           top: 0,
-           behavior: 'smooth'
-         });
-       }
-       
-       // Add click event
-       backToTopBtn.addEventListener('click', scrollToTop);
-       
-       console.log('Back to top button initialized successfully');
-     } else {
-       console.error('Back to top button not found!');
-     }
-   });
 
 
    </script>
    
-   <!-- Back to Top Button -->
-   <button class="back-to-top" id="backToTopBtn" title="Lên đầu trang" 
-           style="position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; 
-                  background: linear-gradient(45deg, #667eea, #764ba2); color: white; 
-                  border: none; border-radius: 50%; display: flex; align-items: center; 
-                  justify-content: center; font-size: 18px; cursor: pointer; 
-                  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3); opacity: 1; 
-                  visibility: visible; z-index: 9999; transition: all 0.3s ease;">
-     <i class="fas fa-chevron-up"></i>
-   </button>
+   
+   <!-- AI Chat Widget -->
+   <div class="ai-chat-widget" id="aiChatWidget"></div>
+   
+   <script src="assets/js/chat.js"></script>
 </body>
 </html>

@@ -18,13 +18,16 @@ Website badminton của bạn đã được tích hợp AI Assistant để hỗ 
 > "Khung giờ 15:00 đến 17:00 ngày 20/09 hiện còn trống không?"
 
 **AI trả lời:**
-> "Khung giờ 15:00 đến 17:00 ngày 20/09 hiện còn trống sân S1 và S3."
+> "✅ Khung giờ 15:00-17:00 ngày 20/09 hiện còn trống sân S1 và S3."
 
 **Khách hàng hỏi:**
 > "Tối nay còn sân trống không?"
 
-**AI trả lời:**
-> "Tối nay còn 2 sân trống là S2 và S4 từ 19:00 đến 22:00."
+**AI trả lời (Tính năng mới):**
+> "✅ Tình trạng sân trống từ 18:00 đến 22:00 ngày 01/10:
+> 🏸 **Sân 1**: 18:00-20:00, 21:00-22:00
+> 🏸 **Sân 2**: 19:00-22:00  
+> 🏸 **Sân 4**: 18:00-22:00"
 
 ## ⚙️ Cài đặt
 
@@ -65,9 +68,11 @@ config/
 - **Typing indicator**: Hiển thị khi AI đang xử lý
 
 ### **Quick Questions:**
-- "🏸 Sân nào còn trống hôm nay?"
-- "⏰ Kiểm tra khung giờ chiều 20/09"
+- "🏸 Hôm nay có sân trống không?"
+- "⏰ Sân 1 tối nay 19h-21h có trống không?" 
 - "🌙 Tối nay còn sân trống không?"
+- "📅 Ngày mai có sân trống không?"
+- "☀️ Chiều nay còn sân không?"
 
 ## 🔧 Cấu hình nâng cao
 
